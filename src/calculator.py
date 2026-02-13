@@ -1,8 +1,6 @@
 
 import math
 
-operators = ["+", "-", "*", "sqrt", "^", "%", "/"]
-
 def perfom_calculations(operators: list):
     try:
         num1 = float(input("enter your first number: "))
@@ -57,20 +55,32 @@ def perfom_calculations(operators: list):
                         print(f"the remainder of the quotient of {num1} and {num2} is {result}")
                     else:
                         print("division by zero error!!!")
-                
-                case "":
-                    print("idk")
 
 
     except ValueError:
         print("invalid input! enter a valid numeric")
 
-perfom_calculations(operators)
 
-# def main():
-#     print("this is an arithmetic calculator")
+def main():
     
-#     on = True:
-#     while on:
-#         calculation = input("do you wish to calculate (y/n): ").strip().lower()
-#         if calculation == 
+    print("\nthis is an arithmetic calculator")
+    
+    operators = ["+", "-", "*", "sqrt", "^", "%", "/"]
+    on = True
+
+    while on:
+
+        calculation = input("\ndo you wish to calculate (y/n): ").strip().lower()
+
+        if calculation == "y":
+            perfom_calculations(operators)
+        elif calculation == "n":
+            print("\nthank you for using the arithmetic calculator")
+            break
+        else:
+            print("invalid input. enter (y/n)")
+            continue
+
+
+if __name__ == "__main__":
+    main()
