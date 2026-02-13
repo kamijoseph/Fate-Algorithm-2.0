@@ -1,14 +1,18 @@
 
 import math
 
+operators = ["+", "-", "*", "sqrt", "^", "%", "/"]
 
-def perfom_calculations():
+def perfom_calculations(operators: list):
     try:
         num1 = float(input("enter your first number: "))
         operator = input("enter your operator: (+, /, *, -, %, ^, sqrt): ").strip().lower()
 
+        if operator not in operators:
+            print("invalid operator")
+
         # handling square root
-        if operator == "sqrt":
+        elif operator == "sqrt":
             result = math.sqrt(num1)
             print(f"the square root of {num1} is {result:.3f}")
         
@@ -53,9 +57,20 @@ def perfom_calculations():
                         print(f"the remainder of the quotient of {num1} and {num2} is {result}")
                     else:
                         print("division by zero error!!!")
+                
+                case "":
+                    print("idk")
 
 
     except ValueError:
         print("invalid input! enter a valid numeric")
 
-perfom_calculations()
+perfom_calculations(operators)
+
+# def main():
+#     print("this is an arithmetic calculator")
+    
+#     on = True:
+#     while on:
+#         calculation = input("do you wish to calculate (y/n): ").strip().lower()
+#         if calculation == 
