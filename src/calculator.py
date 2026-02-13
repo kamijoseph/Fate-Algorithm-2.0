@@ -26,6 +26,11 @@ def perfom_calculations():
                 case "-":
                     result = num1 - num2
                     print(f"the difference of {num1} and {num2} is {result}")
+                
+                # product case
+                case "*":
+                    result = num1 * num2
+                    print(f"the product of {num1} and {num2} is {result}")
 
 
     except ValueError:
