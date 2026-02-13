@@ -31,26 +31,31 @@ def perfom_calculations():
                 case "*":
                     result = num1 * num2
                     print(f"the product of {num1} and {num2} is {result}")
+
+                # exponential case
+                case "^":
+                    result = (num1 ** num2)
+                    print(f"{num1} raised to the power of {num2} = {result}")
+
                 
                 # quotient case
                 case "/":
                     if num2 != 0:
                         result = num1 / num2
-                        print(f"the quotient of {num1} and {num2} is {result}")
+                        print(f"the quotient of {num1} and {num2} is {result:.3f}")
                     else:
                         print("division by zero error!!!")
                 
                 # modulous case
                 case "%":
                     if num2 != 0:
-                        result = num1 % num2
-                        print(f"the remainder of the quotent of {num1} and {num2} is {result}")
+                        result = int(num1 % num2)
+                        print(f"the remainder of the quotient of {num1} and {num2} is {result}")
                     else:
                         print("division by zero error!!!")
 
 
     except ValueError:
         print("invalid input! enter a valid numeric")
-
 
 perfom_calculations()
