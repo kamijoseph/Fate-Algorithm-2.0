@@ -16,5 +16,3 @@ from src import (
     stocks_prices as bets,
     tictactoe as ttt
 )
-
-calc.main()
