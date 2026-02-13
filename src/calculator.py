@@ -1,0 +1,35 @@
+
+import math
+
+
+def perfom_calculations():
+    try:
+        num1 = float(input("enter your first number: "))
+        operator = input("enter your operator: (+, /, *, -, %, ^, sqrt): ").strip().lower()
+
+        # handling square root
+        if operator == "sqrt":
+            result = math.sqrt(num1)
+            print(f"the square root of {num1} is {result:.3f}")
+        
+        else:
+            num2 = float(input("enter the second number: "))
+
+            match operator:
+
+                # addition case
+                case "+":
+                    result = num1 + num2
+                    print(f"the sum of {num1} and {num2} is {result}")
+                
+                # substraction case
+                case "-":
+                    result = num1 - num2
+                    print(f"the difference of {num1} and {num2} is {result}")
+
+
+    except ValueError:
+        print("invalid input! enter a valid numeric")
+
+
+perfom_calculations()
