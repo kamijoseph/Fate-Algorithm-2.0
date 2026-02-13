@@ -1,18 +1,20 @@
 
 from src import (
-    calculator,
-    binomial_distribution,
-    compound_interest,
-    countdown,
-    descriptive_stats,
-    fibonacci,
-    math_challenge,
-    measurements_calculations,
-    number_guesser,
-    password_generator,
-    pigGame,
-    quiz_game,
+    calculator as calc,
+    binomial_distribution as bd,
+    compound_interest as ci,
+    countdown as cd,
+    descriptive_stats as ds,
+    fibonacci as fib,
+    math_challenge as mc,
+    measurements_calculations as meac,
+    number_guesser as ng,
+    password_generator as pgr,
+    pigGame as pg,
+    quiz_game as qg,
     rps,
-    stocks_prices,
-    ticatctoe
+    stocks_prices as bets,
+    tictactoe as ttt
 )
+
+calc.main()
