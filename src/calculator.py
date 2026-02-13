@@ -31,6 +31,15 @@ def perfom_calculations():
                 case "*":
                     result = num1 * num2
                     print(f"the product of {num1} and {num2} is {result}")
+                
+                # quotient case
+                case "/":
+                    if num2 != 0:
+                        result = num1 / num2
+                        print("the quotient of {num1} and {num2} is {result}")
+                    else:
+                        print("division by zero error")
+                        return
 
 
     except ValueError:
