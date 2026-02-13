@@ -17,7 +17,6 @@ def binomial_distributions(n:int, p:float, k:int):
         print("enter a valid numerical value")
 
 
-
 # main
 def main():
 
@@ -30,7 +29,7 @@ def main():
     print("-"*50)
 
     calculate_bs = int(input("press 1 to calculate, press 2 to exit: "))
-    
+
     if calculate_bs == 1:
         running = True
     elif calculate_bs == 2:
@@ -49,7 +48,17 @@ def main():
         p = float(input("enter the probability of success in a single try(p): "))
         k = int(input("enter the number of successes (k): "))
 
-        
+        # calculate the binomial distribution
+        print("\ncalculating binomial distribution....")
+        time.sleep(1)
+        binomial_distributions(n, p, k)
 
+        calculate_again = input("would you like to calculate again? (y/n): ")
+        if calculate_again != "y":
+            print("exiting.....")
+            time.sleep(1)
+            break
+
+        
 if __name__ == "__main__":
     main()
