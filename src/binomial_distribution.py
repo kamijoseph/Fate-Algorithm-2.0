@@ -1,6 +1,7 @@
 
 # binmial distribution
 from math import comb
+import time
 
 def binomial_distributions(n:int, p:float, k:int):
     try:
@@ -28,13 +29,27 @@ def main():
     print("=== the probability should be between 0 and 1 ===\n")
     print("-"*50)
 
-    running = True
+    calculate_bs = int(input("press 1 to calculate, press 2 to exit: "))
+    
+    if calculate_bs == 1:
+        running = True
+    elif calculate_bs == 2:
+        print("thank you for using binomial distribution calculater")
+        print("exiting.....")
+        time.sleep(1)
+        running = False
+    else:
+        print("ivalid choice.")
+        print("exiting.....")
+        time.sleep(1)
+        running = False
+
     while running:
         n = int(input("enter the number of trials (n): "))
         p = float(input("enter the probability of success in a single try(p): "))
-        k = int(input("enter the number of successes (k)"))
+        k = int(input("enter the number of successes (k): "))
 
-
+        
 
 if __name__ == "__main__":
     main()
