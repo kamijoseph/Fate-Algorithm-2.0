@@ -38,7 +38,15 @@ def perfom_calculations():
                         result = num1 / num2
                         print(f"the quotient of {num1} and {num2} is {result}")
                     else:
-                        print("division by zero error")
+                        print("division by zero error!!!")
+                
+                # modulous case
+                case "%":
+                    if num2 != 0:
+                        result = num1 % num2
+                        print(f"the remainder of the quotent of {num1} and {num2} is {result}")
+                    else:
+                        print("division by zero error!!!")
 
 
     except ValueError:
