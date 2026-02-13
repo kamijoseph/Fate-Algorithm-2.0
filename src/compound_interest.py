@@ -13,9 +13,10 @@ def get_positive_float(user_input: str) -> float:
         print("invalid input. input numric value. error:\n", e)
 
 def calculate_compound_interest(principal: float, rate:float, years:float) -> float:
-    pass
+    amount = principal * (1 + rate / 100) ** years
+    print(amount)
+    return amount
 
-get_positive_float("enter the principal amount: ")
 
 def main():
     pass
