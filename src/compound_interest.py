@@ -1,9 +1,21 @@
 
 def get_positive_float(user_input: str) -> float:
-    pass
+    try:
+
+        value = float(input(user_input))
+
+        if value > 0:
+            return value
+        else:
+            print("inputs must be above 0")
+
+    except ValueError as e:
+        print("invalid input. input numric value. error:\n", e)
 
 def calculate_compound_interest(principal: float, rate:float, years:float) -> float:
     pass
+
+get_positive_float("enter the principal amount: ")
 
 def main():
     pass
