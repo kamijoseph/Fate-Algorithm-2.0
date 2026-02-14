@@ -17,10 +17,53 @@ def find_mode(numbers: list) -> int:
     return max_count[1]
 
 # find the median
-def calculate_median(numbers: list) -> int:
+def calculate_median(numbers: list) -> float:
     numbers.sort()
     if len(numbers) % 2 == 1:
         return numbers[len(numbers) // 2]
     else:
         num1, num2 = numbers[len(numbers) // 2 - 1], numbers[len(numbers) // 2]
         return calculate_mean([num1, num2])
+    
+# main function
+def main():
+    print("mean, median and mode calculator")
+
+    numbers = []
+
+    try:
+        users_list = input("enter a list of numbers separated by commas (eg. (1, 2, 3, 4, 5, 6): ")
+        numbers = list(map(int, users_list.split(',')))
+    except ValueError:
+        print("invalid input. allowed input (1, 2, 3, 4) seperated by commas")
+
+    choices = [1, 2, 3, 4]
+    choice = int(input("type 1 for mean, 2 for median, 3 for mode or 4 for all of them together: "))
+
+    if choice not in choices:
+        print("invalid input. press 1, 2, 3, or 4")
+    
+    match choice:
+        case 1:
+            mean = calculate_mean(numbers)
+            print(f"the mean is: {mean:.2f}")
+        case 2:
+            median = calculate_median(numbers)
+            print(f"the median is: {median:.2f}")
+        case 3:
+            mode = find_mode(numbers)
+            print(f"the mode is {mode}")
+        case 4:
+            mean = calculate_mean(numbers)
+            median = calculate_median(numbers)
+            mode = find_mode(numbers)
+            print(
+                f"the mean is {mean:.2f}, the median is {median:.2f} and the mode is {mode}"
+            )
+        
+        # do a loop and test edgecases
+
+
+
+if __name__ == "__main__":
+    main()
