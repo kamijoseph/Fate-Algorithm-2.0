@@ -3,7 +3,6 @@ from src import (
     calculator as calc,
     binomial_distribution as bd,
     compound_interest as ci,
-    countdown as cd,
     descriptive_stats as ds,
     fibonacci as fib,
     math_challenge as mc,
