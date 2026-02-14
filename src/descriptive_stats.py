@@ -1,8 +1,17 @@
 
 # descriptive statistics: mean, mode, median
+
+# calculate mean
 def calculate_mean(numbers: list) -> float:
     total = sum(numbers)
     mean_value = total / len(numbers)
     return mean_value
 
-calculate_mean([2, 4, 6, 8])
+# find mode
+def find_mode(numbers: list) -> int:
+    max_count = (0, 0)
+    for number in numbers:
+        occurs = numbers.count(number)
+        if occurs > max_count[0]:
+            max_count = (occurs, number)
+    return max_count[1]
