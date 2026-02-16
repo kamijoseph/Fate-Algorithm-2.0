@@ -6,3 +6,9 @@ def weight_converter():
         weight = float(input("enter the weight to be converted in {unit}: "))
     except ValueError:
         print("enter a valid number.")
+
+    if unit == "pounds":
+        converted_weight = round(weight / 2.20462, 3)
+        print(
+            f"{weight} {unit} is equal to {converted_weight} kilograms"
+        )
