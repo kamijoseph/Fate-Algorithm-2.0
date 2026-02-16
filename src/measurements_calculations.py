@@ -100,8 +100,8 @@ def time_converter():
 def main():
     print("measurements converter")
     while True:
-        print("Select the type of conversion you want to perform\n")
-        print("1. Distance Converter\n2. Temperature Converter\n3. Weight Converter\n4. Volume Converter\n5. Time Converter\nType Q to quit.\n")
+        print("select the type of conversion you want to perform\n")
+        print("1. distance converter\n2. temperature converter\n3. weight converter\n4. volume converter\n5. time converter\ntype q to quit.\n")
         measurement_type = input("Enter the number of conversion you want to perform (e.g 1/ 2/ 3/ 4 or Q to quit): ").strip()
         
         if measurement_type == "1":
@@ -114,11 +114,11 @@ def main():
             volume_converter()
         elif measurement_type == "5":
             time_converter()
-        elif measurement_type.upper() == "Q":
-            print("Thank you for using the Units Of Measurement Conversion Calculator")
+        elif measurement_type.lower() == "q":
+            print("thank you for using the Units of measurement converter program calculator")
             break
         else:
-            print("Invalid Option. Please enter a valid input (e.g 1/ 2/ 3/ 4/ 5 or Q to quit)")
+            print("invalid option. please enter a valid input (e.g 1/ 2/ 3/ 4/ 5 or q to quit)")
 
 if __name__ == "__main__":
     main()
