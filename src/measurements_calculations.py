@@ -12,3 +12,10 @@ def weight_converter():
         print(
             f"{weight} {unit} is equal to {converted_weight} kilograms"
         )
+    elif unit == "kilograms":
+        converted_weight = round(weight * 2.20462, 3)
+        print(
+            f"{weight} {unit} is equal to {converted_weight} pounds"
+        )
+    else:
+        print("invalid input. input pounds or kilograms")
