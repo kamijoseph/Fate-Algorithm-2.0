@@ -45,11 +45,11 @@ def volume_converter():
 
 # time Converter
 def time_converter():
-    unit = input("Is the time in hours or minutes? ").strip().lower()
+    unit = input("is the time in hours or minutes? ").strip().lower()
     try:
-        time = float(input("Enter the time (e.g 5.0/ 60.3): "))
+        time = float(input("enter the time (e.g 5.0/ 60.3): "))
     except ValueError:
-        print("Invalid Number. Please enter a valid numerical value")
+        print("invalid number. please enter a valid numerical value")
     
     if unit == "hours":
         converted_time = round(time * 60, 2)
@@ -58,4 +58,4 @@ def time_converter():
         converted_time = round(time / 60, 2)
         print(f"{time} minutes is equal to {converted_time} hours")
     else:
-        print("Invalid unit. Please enter either hours or minutes")
+        print("invalid unit. enter either hours or minutes")
