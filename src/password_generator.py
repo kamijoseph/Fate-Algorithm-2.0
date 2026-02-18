@@ -26,6 +26,16 @@ def password_generator(length: int) -> str:
     return ''.join(password)
 
 def main():
+    print("\npassword manager program")
+    print("*")*50
+    try:
+        length = int(input("enter size of password (min=8): "))
+        password = password_generator(length)
+        print("password: ", password)
+    except ValueError as e:
+        print("error:", e)
+
+def main():
     pass
 
 if __name__ == "__name__":
