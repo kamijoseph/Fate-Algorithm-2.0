@@ -28,12 +28,21 @@ def password_generator(length: int) -> str:
 def main():
     print("\npassword manager program")
     print("*"*50)
-    try:
-        length = int(input("enter size of password (min=8): "))
-        password = password_generator(length)
-        print("password: ", password)
-    except ValueError as e:
-        print("error:", e)
+
+    while True:
+        try:
+            length = int(input("enter size of password (min=8): "))
+            password = password_generator(length)
+            print("password: ", password)
+        except ValueError as e:
+            print("error:", e)
+            continue
+
+        generate_again = input("press y to generate again\n$ ").strip().lower()
+        if generate_again != "y":
+            print("exiting......")
+            break
+
 
 if __name__ == "__main__":
     main()
