@@ -20,14 +20,14 @@ def password_generator(length: int) -> str:
     ]
 
     all_chars = uppercase + lowercase + digits + special_characters
-    password += random.choices(all_chars, k = length - 8)
+    password += random.choices(all_chars, k = length - 4)
     random.shuffle(password)
     
     return ''.join(password)
 
 def main():
     print("\npassword manager program")
-    print("*")*50
+    print("*"*50)
     try:
         length = int(input("enter size of password (min=8): "))
         password = password_generator(length)
@@ -35,8 +35,5 @@ def main():
     except ValueError as e:
         print("error:", e)
 
-def main():
-    pass
-
-if __name__ == "__name__":
+if __name__ == "__main__":
     main()
