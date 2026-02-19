@@ -29,6 +29,7 @@ def clean_stock_data(stock_data: pd.DataFrame) -> pd.DataFrame:
         cleaned_data.columns.name = None
         cleaned_data = cleaned_data.drop("Date", axis=1)
         cleaned_data = cleaned_data.drop("Price", axis=1)
+        cleaned_data["Date"] = pd.to_datetime(cleaned_data["Date"])
         print("succesfully cleaned the data")
         return cleaned_data
     
@@ -38,9 +39,13 @@ def clean_stock_data(stock_data: pd.DataFrame) -> pd.DataFrame:
     
 # save data into a csv
 def save_data(ticker, cleaned_data, start, end):
-    file_name = f"/file_path/{ticker}_prices_{start}_to_{end}.csv"
-    cleaned_data.to_csv(file_name)
-    print(f"data saved succesfully at {file_name}")
+
+    try:
+        file_name = f"/file_path/{ticker}_prices_{start}_to_{end}.csv"
+        cleaned_data.to_csv(file_name)
+        print(f"data saved succesfully at {file_name}")
+    except Exception as e:
+        print("error encountered during saving of the data:\n", e)
     
 # show basic infor about the data
 def view_basic_information(cleaned_data: pd.DataFrame):
