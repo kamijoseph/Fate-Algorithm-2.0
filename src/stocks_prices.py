@@ -20,7 +20,7 @@ def get_stock_prices(ticker, start, end):
         return None
 
 # cleaner function
-def clean_stock_data(stock_data):
+def clean_stock_data(stock_data: pd.DataFrame) -> pd.DataFrame:
 
     try:
         cleaned_data = stock_data.reset_index()
@@ -33,3 +33,17 @@ def clean_stock_data(stock_data):
     except Exception as e:
         print("error encountered during cleaning:\n", e)
         return None
+    
+# show basic infor about the data
+def view_basic_information(cleaned_data: pd.DataFrame):
+    print("*****== basic data information ==*****\n\n")
+
+    # shape
+    print("***== shape ==***\n")
+    print(cleaned_data.shape)
+
+    # basic data information
+    print("***== data info ==***\n")
+    print(cleaned_data.info())
+
+    
