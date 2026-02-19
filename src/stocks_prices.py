@@ -41,7 +41,9 @@ def clean_stock_data(stock_data: pd.DataFrame) -> pd.DataFrame:
 def save_data(ticker, cleaned_data, start, end):
 
     try:
-        file_name = f"/file_path/{ticker}_prices_{start}_to_{end}.csv"
+        data_dir = "../data"
+        os.makedirs(data_dir, exist_ok=True)
+        file_name = f"/{data_dir}/{ticker}_prices_{start}_to_{end}.csv"
         cleaned_data.to_csv(file_name)
         print(f"data saved succesfully at {file_name}")
     except Exception as e:
