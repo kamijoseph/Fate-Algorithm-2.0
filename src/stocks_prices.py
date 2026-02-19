@@ -21,7 +21,15 @@ def get_stock_prices(ticker, start, end):
 
 # cleaner function
 def clean_stock_data(stock_data):
-    stock_data = stock_data.reset_index()
-    stock_data = stock_data.drop(0)
-    stock_data = stock_data.drop("Date", axis=1)
-    stock_data = stock_data.drop("Price", axis=1)
+
+    try:
+        cleaned_data = stock_data.reset_index()
+        cleaned_data = cleaned_data.drop(0)
+        cleaned_data = cleaned_data.drop("Date", axis=1)
+        cleaned_data = cleaned_data.drop("Price", axis=1)
+        print("succesfully cleaned the data")
+        return cleaned_data
+    
+    except Exception as e:
+        print("error encountered during cleaning:\n", e)
+        return None
