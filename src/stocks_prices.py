@@ -42,8 +42,18 @@ def view_basic_information(cleaned_data: pd.DataFrame):
     print("***== shape ==***\n")
     print(cleaned_data.shape)
 
+    # head
+    print("***== top five ==***\n")
+    print(cleaned_data.head())
+
+    # tail
+    print("***== last five ==***")
+    print(cleaned_data.tail())
+
     # basic data information
     print("***== data info ==***\n")
     print(cleaned_data.info())
 
-    
+    # brief statistical description
+    print("***== stats ==***")
+    print(cleaned_data.describe())
