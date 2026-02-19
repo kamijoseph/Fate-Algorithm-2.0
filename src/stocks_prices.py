@@ -2,6 +2,7 @@
 # stock prices
 import yfinance as yf
 import pandas as pd
+import os
 
 #fetch stock prices
 def get_stock_prices(ticker, start, end):
@@ -34,6 +35,12 @@ def clean_stock_data(stock_data: pd.DataFrame) -> pd.DataFrame:
         print("error encountered during cleaning:\n", e)
         return None
     
+# save data into a csv
+def save_data(ticker, cleaned_data, start, end):
+    file_name = f"/file_path/{ticker}_prices_{start}_to_{end}.csv"
+    cleaned_data.to_csv(file_name)
+    print(f"data saved succesfully at {file_name}")
+    
 # show basic infor about the data
 def view_basic_information(cleaned_data: pd.DataFrame):
     print("*****== basic data information ==*****\n\n")
@@ -57,3 +64,10 @@ def view_basic_information(cleaned_data: pd.DataFrame):
     # brief statistical description
     print("***== stats ==***")
     print(cleaned_data.describe())
+
+# main function
+def main():
+    pass
+
+if __name__ == "__main__":
+    main()
