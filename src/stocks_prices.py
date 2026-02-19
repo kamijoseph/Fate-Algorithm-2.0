@@ -24,8 +24,9 @@ def get_stock_prices(ticker, start, end):
 def clean_stock_data(stock_data: pd.DataFrame) -> pd.DataFrame:
 
     try:
-        cleaned_data = stock_data.reset_index()
-        cleaned_data = cleaned_data.drop(0)
+        cleaned_data = stock_data.copy()
+        cleaned_data = cleaned_data.columns.get_level_values(0)
+        cleaned_data.columns.name = None
         cleaned_data = cleaned_data.drop("Date", axis=1)
         cleaned_data = cleaned_data.drop("Price", axis=1)
         print("succesfully cleaned the data")
