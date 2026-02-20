@@ -74,8 +74,16 @@ def main():
     screen.title("racing turtles")
     
     # initialise racers
-    random.shuffle(COLORS)
     racers = get_racers_number()
+
+    # intialise turtles
+    random.shuffle(COLORS)
+    colors = COLORS[:racers]
+    turtles = create_turtles(colors)
+
+    # racing
+    winner = race(turtles, colors)
+    print(f"the winner is: {winner}")
 
 
 if __name__ == "__main__":
