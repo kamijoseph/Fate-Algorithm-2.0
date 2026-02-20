@@ -38,8 +38,22 @@ def get_racers_number():
 
 
 # create turtles
-def create_turtles():
-    pass
+def create_turtles(colors):
+    turtles = []
+    spacingx = WIDTH // (len(colors) + 1)
+    for idx, color in enumerate(colors):
+        racer = turtle.Turtle()
+        racer.color(color)
+        racer.shape("turtle")
+        racer.left(90)
+        racer.penup()
+        racer.setpos(
+            -WIDTH // 2 + (idx + 1) * spacingx,
+            -HEIGHT // 2 + 20
+        )
+        racer.pendown()
+        turtles.append(racer)
+    return turtles
 
 # race function
 def race():
@@ -49,4 +63,4 @@ def main():
     pass
 
 if __name__ == "__main__":
-    get_racers_number()
+    create_turtles(COLORS)
