@@ -3,8 +3,9 @@
 import requests
 
 class WeatherTracker:
-    def __init__(self):
-        pass
+    def __init__(self, api_key):
+        self.api_key = api_key
+        self.base_url = "https://api.openweathermap.org/data/2.5"
 
     def fetch_weather(self, location:str) -> dict:
         pass
