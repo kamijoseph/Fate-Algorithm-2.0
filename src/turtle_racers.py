@@ -72,6 +72,11 @@ def main():
     screen = turtle.Screen()
     screen.setup(WIDTH, HEIGHT)
     screen.title("racing turtles")
+    
+    # initialise racers
+    random.shuffle(COLORS)
+    racers = get_racers_number()
+
 
 if __name__ == "__main__":
     main()
