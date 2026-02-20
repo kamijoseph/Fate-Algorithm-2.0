@@ -57,7 +57,14 @@ class WeatherTracker:
         
         try:
             
-            pass
+            url = f"{self.base_url}alerts?q={location}&appid={self.api_key}"
+            response = requests.get(url)
+            if response.status_code == 200:
+                data = response.json()
+                alerts = data.get('alerts', [])
+                return alerts if alerts else "no weather alerts."
+            else:
+                return None
 
         except Exception as e:
             print("error fetching alerts:\n", e)
