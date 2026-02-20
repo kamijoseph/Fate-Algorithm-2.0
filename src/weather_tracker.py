@@ -30,8 +30,27 @@ class WeatherTracker:
             print("error fetching the data:\n", e)
         
     # fetch forecast function
-    def featch_forecast(self, location:str) -> dict:
-        pass
+    def featch_forecast(self, location:str) -> list:
+
+        try:
+            url = f"{self.base_url}forecast?q={location}&appid={self.api_key}&units=metric"
+            response = requests.get(url)
+            if response.status_code == 200:
+                data = response.json()
+                forecasts = []
+                for entry in data["list"][:5]:
+                    forecast = {
+                        "datetime": entry['dt_text'],
+                        "temperature": entry['main']['temp'],
+                        "description": entry['weather'][0]['description']
+                    }
+                    forecasts.append(forecast)
+                return forecasts
+            else:
+                return None
+        
+        except Exception as e:
+            print("error fetching forecast data:\n", e)
 
     def fetch_alerts(self, location:str):
         pass
