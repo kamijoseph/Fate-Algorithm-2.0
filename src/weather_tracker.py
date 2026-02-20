@@ -76,6 +76,9 @@ def main():
     location = input("enter location. (nairobi, moscow, etc ...)").strip()
     print(f"\ncurrent weather for {location}\n")
 
+    # 888888888888888888888888888888888888888888888888888888
+    # show weather
+    print(f"\ncurrent weather for {location}\n")
     weather = tracker.fetch_weather(location)
     if weather:
         print(f"Location: {weather['location']}")
@@ -85,6 +88,22 @@ def main():
         print(f"Wind Speed: {weather['wind_speed']} m/s")
     else:
         print("could not fetch weather data:\n")
+
+    # 8888888888888888888888888888888888888888888888888888888
+    # show forecasts
+    print(f"\n--- weather forecast ---\n")
+    forecast = tracker.featch_forecast(location)
+    if forecast:
+        for entry in forecast:
+            print(
+                f"date & time: {entry['datetime']}, temperature: {entry['temperature']} celcius, desc: {entry['description']}"
+            )
+    else:
+        print("could not fetch forecast data")
+
+    # 8888888888888888888888888888888888888888888888888888888
+    # show alert
+    print("\n--- weather alerts ---\n")
 
 
 if __name__ == "__main__":
