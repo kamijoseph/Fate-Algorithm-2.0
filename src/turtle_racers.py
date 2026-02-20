@@ -67,7 +67,11 @@ def race(turtles, colors):
                 return colors[turtles.index(racing_turtle)]
 
 def main():
-    pass
+    
+    # initialise the screen
+    screen = turtle.Screen()
+    screen.setup(WIDTH, HEIGHT)
+    screen.title("racing turtles")
 
 if __name__ == "__main__":
-    create_turtles(COLORS)
+    main()
