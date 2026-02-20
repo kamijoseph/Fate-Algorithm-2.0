@@ -56,8 +56,15 @@ def create_turtles(colors):
     return turtles
 
 # race function
-def race():
-    pass
+def race(turtles, colors):
+    while True:
+        for racing_turtle in turtles:
+            distance = random.randrange(1, 20)
+            racing_turtle.forward(distance)
+
+            x, y = racing_turtle.pos()
+            if y >= HEIGHT // 2 - 10:
+                return colors[turtles.index(racing_turtle)]
 
 def main():
     pass
