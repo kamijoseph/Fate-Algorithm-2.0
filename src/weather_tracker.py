@@ -70,7 +70,10 @@ class WeatherTracker:
             print("error fetching alerts:\n", e)
 
 def main():
-    pass
+
+    api_key = " "
+    tracker = WeatherTracker(api_key)
+    location = input("enter location. (nairobi, moscow, etc ...)").strip()
 
 
 if __name__ == "__main__":
