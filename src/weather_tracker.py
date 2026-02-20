@@ -74,6 +74,16 @@ def main():
     api_key = " "
     tracker = WeatherTracker(api_key)
     location = input("enter location. (nairobi, moscow, etc ...)").strip()
+    print(f"\ncurrent weather for {location}\n")
+
+    weather = tracker.fetch_weather(location)
+    if weather:
+        print(f"Location: {weather['location']}")
+        print(f"Temperature: {weather['temperature']} °C")
+        print(f"Description: {weather['description']}")
+        print(f"Humidity: {weather['humidity']}%")
+        print(f"Wind Speed: {weather['wind_speed']} m/s")
+
 
 
 if __name__ == "__main__":
