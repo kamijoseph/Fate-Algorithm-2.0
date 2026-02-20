@@ -51,9 +51,16 @@ class WeatherTracker:
         
         except Exception as e:
             print("error fetching forecast data:\n", e)
-
+    
+    # fetch alerts function
     def fetch_alerts(self, location:str):
-        pass
+        
+        try:
+            
+            pass
+
+        except Exception as e:
+            print("error fetching alerts:\n", e)
 
 def main():
     pass
