@@ -23,14 +23,18 @@ def get_racers_number():
     racers = 0
 
     while True:
-        racers = int(input("enter number of racers (2 - 10): "))
 
-        if (2 <= racers <= 10) and (racers.isdigit()):
+        racers = input("enter number of racers (2 - 10): ")
+        if racers.isdigit():
+            racers = int(racers)
+        else:
+            ("input a numeric value")
+            continue
+
+        if (2 <= racers <= 10):
             return racers
-        
         else:
             print("number must be an integer and between 2 and 10")
-            continue
 
 
 # create turtles
@@ -45,4 +49,4 @@ def main():
     pass
 
 if __name__ == "__main__":
-    main()
+    get_racers_number()
