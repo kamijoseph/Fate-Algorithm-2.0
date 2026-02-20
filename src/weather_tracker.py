@@ -104,7 +104,17 @@ def main():
     # 8888888888888888888888888888888888888888888888888888888
     # show alert
     print("\n--- weather alerts ---\n")
-
+    alerts = tracker.fetch_alerts(location)
+    if alerts:
+        if isinstance(alerts, str):
+            print(alerts)
+        else:
+            for alert in alerts:
+                print(
+                    f"alert: {alert['event']} - {alert['description']}"
+                )
+    else:
+        print("could not fetch alert data\n")
 
 if __name__ == "__main__":
     main()
