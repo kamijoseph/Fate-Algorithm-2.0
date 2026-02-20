@@ -27,7 +27,7 @@ class WeatherTracker:
                 return None
 
         except Exception as e:
-            print("error fetching the data:\n", e)
+            print(e)
         
     # fetch forecast function
     def featch_forecast(self, location:str) -> list:
@@ -50,7 +50,7 @@ class WeatherTracker:
                 return None
         
         except Exception as e:
-            print("error fetching forecast data:\n", e)
+            print(e)
     
     # fetch alerts function
     def fetch_alerts(self, location:str):
@@ -67,7 +67,7 @@ class WeatherTracker:
                 return None
 
         except Exception as e:
-            print("error fetching alerts:\n", e)
+            print(e)
 
 def main():
 
@@ -83,7 +83,8 @@ def main():
         print(f"Description: {weather['description']}")
         print(f"Humidity: {weather['humidity']}%")
         print(f"Wind Speed: {weather['wind_speed']} m/s")
-
+    else:
+        print("could not fetch weather data:\n")
 
 
 if __name__ == "__main__":
